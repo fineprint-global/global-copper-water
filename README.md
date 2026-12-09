@@ -102,6 +102,7 @@ The demo runs the full analysis pipeline on a provided dataset.
           * `01-train-models.R`
           * `02-predict-water-use.R`
           * `03-water-use-analysis.R`
+          * `04-additional-validation.R` (optional; additional validation and robustness checks. It only reads the outputs of the previous scripts and writes new files with the prefix `val_`, so no existing result is modified. Usage: `Rscript 04-additional-validation.R [results_dir] [model_data_dir]`; without arguments the most recent versioned directories are used.)
 
   * **Expected Output**:
     The scripts will generate a series of `.csv` and `.png` files in the `./results/` directory, including:
@@ -111,6 +112,7 @@ The demo runs the full analysis pipeline on a provided dataset.
       * `final_predictions.csv`: The main output file containing predicted water use values.
       * `copper_mine_site_level_water_use_2015-2019.csv`: A formatted table of water use predictions and reference values.
       * `copper_mine_site_level_new_water_slope_2015-2019.csv`: A summary of water use trends and a quadrant analysis.
+      * `val_*.csv` / `val_*.png` / `val_*.pdf`: Additional validation outputs from `04-additional-validation.R` (hold-out validation by mine and by mining-system class, predictor ablation, partial dependence, robustness of the global level and of the site-level trends).
 
 * **Expected Run Time**:
     The total run time depends heavily on the size of the input data and the speed of your machine. The model training step (01-train-models.R), which involves repeated cross-validation, is the most computationally intensive part. On a normal desktop computer, the full pipeline could take anywhere from 1 to 2 hours.
